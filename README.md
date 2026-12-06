@@ -100,7 +100,7 @@ docker compose up --build
 
 ## CI/CD Workflow Notes
 
-`.github/workflows/deploy.yml` defines three jobs: build/test, push to Amazon ECR, and deploy to EC2. It is not runnable without configuring repository secrets such as AWS credentials, ECR repository/registry values, and EC2 SSH details. The workflow also assumes an ECR repository and EC2 host already exist.
+`.github/workflows/deploy.yml` builds and tests on every push and pull request. ECR push and EC2 deployment run only when valid AWS credentials and deployment secrets are configured; otherwise the deployment stages are skipped with a warning. Required secrets: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `ECR_REPOSITORY`, `EC2_HOST`, `EC2_USERNAME`, and `EC2_SSH_KEY`. The workflow assumes an ECR repository and EC2 host already exist.
 
 ## Limitations
 
